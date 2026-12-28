@@ -121,12 +121,32 @@
     box.addEventListener("click", e => { if (e.target === box) box.close(); });
   }
 
+  /* Merch */
+  const shop = $("#merch");
+  if (shop) shop.append(...D.merch.map(m => {
+    const size = m.sizes.length > 1 ? el("select", { id: `size-${m.file}` }, ...m.sizes.map(s => el("option", {}, s))) : null;
+    const go = el("a", { className: "btn dark", href: "contact.html" }, m.buy ? "Buy" : "Order", el("span", { className: "sr" }, ` ${m.name}`));
+    const aim = () => go.href = m.buy || `contact.html?${new URLSearchParams({ item: m.file, size: size ? size.value : m.sizes[0] })}`;
+    if (size) { size.value = m.sizes.includes("L") ? "L" : m.sizes[0]; size.onchange = aim; }
+    aim(); addEventListener("pageshow", aim);
+    return el("li", {},
+      el("img", { src: `img/merch-${m.file}.jpg`, alt: m.alt, width: 800, height: 1000 }),
+      el("div", { className: "tag" }, el("h2", {}, m.name), el("strong", {}, m.price)),
+      el("div", { className: "pick" }, size && !m.buy ? el("label", {}, el("span", { className: "sr" }, `${m.name} `), "Size", size) : el("p", {}, m.sizes.join(", ")), go));
+  }));
+
   /* Contact */
   const form = $("#contact-form");
   if (form) {
     const link = $("#email-link"); link.textContent = D.email; link.href = `mailto:${D.email}`;
     for (const f of [$("#name"), $("#message")]) f.addEventListener("input", () =>
       f.setCustomValidity(f.value && !f.value.trim() ? "Type something other than spaces." : ""));
+    // Arriving from an Order button: fill in the item, but only if it's a real product and size
+    const ask = new URLSearchParams(location.search), item = D.merch.find(m => m.file === ask.get("item"));
+    if (item && item.sizes.includes(ask.get("size"))) {
+      $("#topic").value = "Merch order";
+      $("#message").value = `I'd like to order:\n${item.name}, ${ask.get("size")}, ${item.price}\nQuantity: 1`;
+    }
     form.addEventListener("submit", e => {
       e.preventDefault();
       const f = new Map([...new FormData(form)].map(([k, v]) => [k, v.trim()])), out = $("#form-status");

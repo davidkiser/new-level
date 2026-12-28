@@ -101,6 +101,21 @@ dialog img{max-height:calc(94dvh - 64px);width:auto;margin-inline:auto}
 dialog .ctl{display:flex;align-items:center;gap:4px;padding:8px}dialog .ctl p{margin-inline:8px auto}
 dialog button{min-width:48px;min-height:48px;border:0;background:none;font-weight:600;padding:0 14px}dialog button:hover{background:var(--red)}
 
+/* Merch */
+.shop{background:var(--bone);color:var(--ink)}
+.tease-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:36px}
+.rack a{display:block}
+.rack a:hover img,#merch li:hover img{filter:contrast(1.15)}
+#merch{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(14px,2.4vw,32px)}
+#merch li{display:flex;flex-direction:column}
+#merch img{width:100%}
+.tag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:14px 0 12px}
+.tag h2{font-size:clamp(26px,2.7vw,36px);line-height:1}.tag strong{font-size:20px;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:auto}
+.pick label{margin:0;flex:1 1 90px;font-size:15px;position:relative}.pick select{margin-top:4px}.pick p{flex:1 1 90px;align-self:center}
+.pick .btn{flex:1 1 90px;justify-content:center;position:relative}
+
 /* Contact */
 .call{background:var(--red)}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -136,6 +151,8 @@ footer p{max-width:62ch;color:var(--steel)}
 }
 @media(max-width:560px){
  .top nav .opt{display:none}.brand{font-size:25px}
+ .top .bar{gap:8px}.top nav{gap:clamp(7px,3.2vw,16px)}.top nav a{font-size:clamp(14px,4vw,16px)}
+ #merch{grid-template-columns:1fr 1fr}
  .logo{font-size:min(43vw,190px)}
  #calendar td button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#calendar th,#calendar td{padding-left:6px}
  .albums{grid-template-columns:1fr 1fr;gap:32px 18px}.albums ul{font-size:25px}

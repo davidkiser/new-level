@@ -31,5 +31,17 @@ window.NEW_LEVEL = {
     { file: "fists",       w: 800, h: 533,  alt: "Raised fists in a packed crowd" },
     { file: "drums",       w: 800, h: 533,  alt: "Five-piece drum kit set up on plywood" },
     { file: "mic",         w: 800, h: 533,  alt: "Close-up of a vintage chrome microphone" }
+  ],
+
+  // One entry per product. The picture is img/merch-<file>.jpg, 800 x 1000 pixels.
+  // The order button opens the contact form with the item filled in. To sell through an
+  // online store instead, add its address to the product: buy: "https://..."
+  merch: [
+    { file: "tee",         name: "Logo T-shirt",       price: "$25", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black T-shirt with a large cream New Level logo" },
+    { file: "tour-tee",    name: "Tour T-shirt",       price: "$30", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Back of a black T-shirt with a red logo above a list of tour dates" },
+    { file: "long-sleeve", name: "Long-sleeve shirt",  price: "$35", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black long-sleeve shirt with a red New Level logo" },
+    { file: "hoodie",      name: "Hoodie",             price: "$55", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Gray hoodie seen from behind with a red New Level logo across the back" },
+    { file: "crewneck",    name: "Crewneck sweatshirt", price: "$45", sizes: ["S", "M", "L", "XL", "2XL"], alt: "White crewneck sweatshirt with a red New Level logo" },
+    { file: "cap",         name: "Trucker cap",        price: "$25", sizes: ["One size"],                 alt: "White trucker cap with a red New Level logo" }
   ]
 };
