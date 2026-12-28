@@ -113,6 +113,10 @@ textarea{min-height:150px;resize:vertical}
 
 footer{background:var(--black);padding:40px var(--gut);font-size:15px}
 footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}
+.social{display:flex;flex-wrap:wrap;gap:0 24px}
+.social a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:600;text-underline-offset:4px}
+.social a:hover{text-decoration-thickness:3px}
+footer .social{flex-basis:100%}
 footer p{max-width:62ch;color:var(--steel)}
 
 @media(max-width:1180px){.cal-wrap{grid-template-columns:minmax(0,1fr)}}
