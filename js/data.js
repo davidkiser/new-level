@@ -1,0 +1,35 @@
+/* EVERYTHING YOU'LL WANT TO CHANGE LIVES IN THIS FILE.
+   Save it, push it, and the site updates itself. */
+window.NEW_LEVEL = {
+
+  // Set demo to false and put in the band's real email address.
+  // The contact form then opens the visitor's email app with the message filled in.
+  demo: true,
+  email: "booking@newlevel.example",
+
+  // One entry per show. date is YYYY-MM-DD, times are 24-hour.
+  // Past shows drop off the list by themselves. tickets is optional: a full https:// link.
+  shows: [
+    { date: "2027-01-16", doors: "19:00", start: "20:00", venue: "Voltage Hall",         city: "Charlotte, NC",   price: "$15", ages: "18+",      note: "First show of the year. Two full sets." },
+    { date: "2027-01-29", doors: "19:30", start: "21:00", venue: "The Rusty Anvil",      city: "Gastonia, NC",    price: "$10", ages: "21+",      note: "Late start, loud finish." },
+    { date: "2027-02-13", doors: "18:30", start: "20:00", venue: "Sawmill Stage",        city: "Rock Hill, SC",   price: "$12", ages: "All ages", note: "All-ages night. Bring the kids and their earplugs." },
+    { date: "2027-02-26", doors: "19:00", start: "20:30", venue: "Ironyard Taproom",     city: "Concord, NC",     price: "Free", ages: "21+",     note: "No cover." },
+    { date: "2027-03-12", doors: "19:00", start: "20:00", venue: "Black Mill Ballroom",  city: "Asheville, NC",   price: "$18", ages: "18+",      note: "Night one of a two-night weekend." },
+    { date: "2027-03-13", doors: "19:00", start: "20:00", venue: "Foundry 9",            city: "Greensboro, NC",  price: "$15", ages: "18+",      note: "Night two of a two-night weekend." },
+    { date: "2027-04-10", doors: "15:00", start: "17:30", venue: "Queen City Riff Fest", city: "Charlotte, NC",   price: "$25", ages: "All ages", note: "Outdoor festival set." },
+    { date: "2027-04-24", doors: "19:30", start: "21:00", venue: "The Breaker Room",     city: "Columbia, SC",    price: "$12", ages: "21+",      note: "" },
+    { date: "2027-05-08", doors: "19:00", start: "20:00", venue: "Voltage Hall",         city: "Charlotte, NC",   price: "$15", ages: "18+",      note: "Back home. Vulgar Display of Power, front to back." }
+  ],
+
+  // For each photo, put two files in /img: name.jpg (1600px wide) and name-sm.jpg (800px wide).
+  photos: [
+    { file: "guitarist",   w: 800, h: 533,  alt: "Long-haired guitarist bent over an electric guitar on stage" },
+    { file: "horns",       w: 800, h: 1067, alt: "Fan with both arms raised in front of a guitarist in silhouette" },
+    { file: "crowd-smoke", w: 800, h: 533,  alt: "Crowd in silhouette against a smoke-filled stage" },
+    { file: "snare",       w: 800, h: 533,  alt: "Drumsticks crossed on a snare drum" },
+    { file: "stage",       w: 800, h: 530,  alt: "Guitarist and drummer under crossing spotlights" },
+    { file: "fists",       w: 800, h: 533,  alt: "Raised fists in a packed crowd" },
+    { file: "drums",       w: 800, h: 533,  alt: "Five-piece drum kit set up on plywood" },
+    { file: "mic",         w: 800, h: 533,  alt: "Close-up of a vintage chrome microphone" }
+  ]
+};

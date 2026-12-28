@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and booking | New Level</title>
+<meta name="description" content="Book New Level, a Pantera tribute band from Charlotte, North Carolina, or send the band a message.">
+<!-- Demo only: delete the next line at launch so Google can find the site -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Contact and booking | New Level">
+<meta property="og:description" content="Book New Level, a Pantera tribute band from Charlotte, North Carolina, or send the band a message.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://davidkiser.github.io/new-level/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html">New Level</a>
+    <nav aria-label="Main">
+      <a href="index.html#shows">Shows</a>
+      <a class="opt" href="index.html#setlist">Set list</a>
+      <a href="gallery.html">Photos</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+  <div class="meter" aria-hidden="true"><i></i></div>
+</header>
+<main id="main">
+<section class="band call">
+  <div class="inner contact">
+    <div>
+      <h1 class="title">Talk to the band</h1>
+      <p class="lead">For booking, include the date, the venue and the length of the set you need.</p>
+      <dl><dt>Email</dt><dd><a id="email-link" href="#contact-form"></a></dd><dt>Home base</dt><dd>Charlotte, North Carolina</dd></dl>
+    </div>
+    <form id="contact-form">
+      <label>Your name<input id="name" name="name" autocomplete="name" required></label>
+      <label>Your email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>What's it about?<select id="topic" name="topic"><option>Booking</option><option>Question about a show</option><option>Press or photos</option><option>Something else</option></select></label>
+      <label>Message<textarea id="message" name="message" required></textarea></label>
+      <button class="btn dark" type="submit">Send message</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="inner">
+    <p>New Level, a Pantera tribute from Charlotte, North Carolina. Not affiliated with or endorsed by Pantera.</p>
+    <p>Demo site: the shows are made up and the photos are stock from Unsplash.</p>
+  </div>
+</footer>
+</body>
+</html>
