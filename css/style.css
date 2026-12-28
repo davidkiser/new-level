@@ -10,7 +10,10 @@ a{color:inherit}
 h1,h2,h3,p{margin:0}
 h2,.title{font:900 clamp(44px,7vw,84px)/.92 var(--head);text-transform:uppercase}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* White ring inside a black one, so it shows on every background */
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #000!important}
+#show-list button,#gallery button{position:relative}
+#calendar button:focus-visible,#show-list button:focus-visible,#gallery button:focus-visible{z-index:1}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--bone);color:var(--ink);padding:10px 16px}
 .band{padding:clamp(56px,8vw,112px) var(--gut)}
 .inner{max-width:1240px;margin-inline:auto}
@@ -60,11 +63,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #calendar td{border:1px solid #bdb6a8;height:clamp(52px,6.4vw,82px);padding:6px 8px;vertical-align:top;font-size:16px;color:#5a514b}
 #calendar td.today{box-shadow:inset 0 0 0 2px var(--ink)}
 #calendar td:has(button){padding:0;height:1px}
-#calendar td button{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;min-height:clamp(52px,6.4vw,82px);padding:5px 8px;border:0;background:var(--red);color:#fff;text-align:left;overflow:hidden}
+#calendar td button{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;min-height:clamp(52px,6.4vw,82px);padding:5px;border:0;background:var(--red);color:#fff;text-align:left;overflow:hidden}
 #calendar td button b{font:900 26px/1 var(--head)}
 #calendar td button span{font-size:13px;line-height:1.1}
 #calendar td button:hover,#calendar td button[aria-pressed=true]{background:var(--ink)}
-#cal-show{padding:24px 0 0;min-height:200px}
+#cal-show{padding:24px 0 0;min-height:200px;scroll-margin:76px 0 16px}
+.no-shows #cal-show{padding-top:0}
 #cal-show h3{font:900 40px/1 var(--head);text-transform:uppercase}
 #cal-show .when{font-weight:600;margin:6px 0}
 #cal-show .btn:not(.dark){background:var(--red);color:#fff}
@@ -111,8 +115,18 @@ footer{background:var(--black);padding:40px var(--gut);font-size:15px}
 footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}
 footer p{max-width:62ch;color:var(--steel)}
 
+@media(max-width:1180px){.cal-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px) and (max-width:1240px){
+ .hero img{width:80%;-webkit-mask:linear-gradient(90deg,transparent 22%,#000 58%);mask:linear-gradient(90deg,transparent 22%,#000 58%)}
+ .hero #next-show{max-width:34ch}
+}
+@media(min-width:561px) and (max-height:800px){
+ .hero .copy{padding-block:24px 28px}
+ .logo{font-size:clamp(96px,min(25vw,27svh),340px)}
+ .hero .sub{margin-top:20px;max-width:none}
+}
 @media(max-width:860px){
- .cal-wrap,.contact{grid-template-columns:minmax(0,1fr)}
+ .contact{grid-template-columns:minmax(0,1fr)}
  #gallery{columns:2}
  .hero img{width:100%;object-position:58% 0;height:74%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 }

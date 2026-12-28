@@ -6,6 +6,9 @@
     n.append(...kids.filter(k => k !== null && k !== "")); return n;
   };
 
+  /* Sample notes disappear once demo is set to false in data.js */
+  if (!D.demo) document.querySelectorAll(".demo-only").forEach(n => n.remove());
+
   /* Level meter: fills as you scroll */
   const meter = $(".meter i");
   if (meter) {
@@ -76,20 +79,24 @@
           el("p", { className: "when" }, `${fmt(day(picked.date), { weekday: "long", month: "long", day: "numeric" })}, ${picked.city}`),
           el("p", {}, `Doors ${clock(picked.doors)}, music ${clock(picked.start)}. ${picked.price === "Free" ? "Free entry" : picked.price}, ${picked.ages.toLowerCase()}.${picked.note ? " " + picked.note : ""}`),
           el("div", { className: "row" }, add, picked.tickets ? el("a", { className: "btn", href: picked.tickets }, "Get tickets") : ""));
-      } else panel.append(el("p", {}, "No shows on the books right now. Check back soon."));
+      } else panel.append(el("h3", {}, "No shows booked"), el("p", {}, "New dates are on the way. Want one of them to be yours?"),
+        el("div", { className: "row" }, el("a", { className: "btn", href: "contact.html" }, "Book the band")));
 
       list.replaceChildren(...shows.map(s => {
         const d = day(s.date), b = el("button", { type: "button", "aria-pressed": String(s === picked) },
           el("span", { className: "date" }, el("b", {}, String(d.getDate())), el("span", {}, fmt(d, { month: "short" }))),
           el("span", { className: "where" }, el("strong", {}, s.venue), el("span", {}, `${fmt(d, { weekday: "long" })}, ${s.city}`)),
           el("span", { className: "price" }, s.price));
-        b.onclick = () => { pick(s); $("#show-list button[aria-pressed=true]").focus({ preventScroll: true }); };
+        b.onclick = () => { pick(s); $("#show-list button[aria-pressed=true]").focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest" }); };
         return el("li", {}, b);
       }));
     };
     const pick = s => { picked = s; month = day(s.date); month.setDate(1); draw(); };
     $("#cal-prev").onclick = () => { month.setMonth(month.getMonth() - 1); draw(); };
     $("#cal-next").onclick = () => { month.setMonth(month.getMonth() + 1); draw(); };
+    if (!shows.length) {
+      $("#shows-intro").remove(); list.parentElement.replaceChildren(panel); $(".cal-wrap").classList.add("no-shows");
+    }
     draw();
   }
 
@@ -118,9 +125,11 @@
   const form = $("#contact-form");
   if (form) {
     const link = $("#email-link"); link.textContent = D.email; link.href = `mailto:${D.email}`;
+    for (const f of [$("#name"), $("#message")]) f.addEventListener("input", () =>
+      f.setCustomValidity(f.value && !f.value.trim() ? "Type something other than spaces." : ""));
     form.addEventListener("submit", e => {
       e.preventDefault();
-      const f = new FormData(form), out = $("#form-status");
+      const f = new Map([...new FormData(form)].map(([k, v]) => [k, v.trim()])), out = $("#form-status");
       if (D.demo) out.textContent = `Looks good, ${f.get("name")}. This is a demo, so nothing was sent. On the live site this goes to the band.`;
       else {
         out.textContent = "Your email app should open with the message ready to send.";

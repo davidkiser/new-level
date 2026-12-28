@@ -8,7 +8,7 @@ Demo website for New Level, a Pantera tribute band from Charlotte, NC. Plain HTM
 
 ## Before launch
 1. In `js/data.js`, replace the sample shows and photos, set the real email address, and set `demo: false`.
-2. Replace the sample set list and remove the "sample", "stock" and "demo" lines from the three HTML pages.
+2. Replace the sample set list in `index.html`. The "sample", "stock" and "demo" notes disappear by themselves once `demo` is `false`.
 3. Delete the `noindex` line from each HTML page and update the `og:image` address.
 4. Add the domain under Settings > Pages on GitHub.
 
