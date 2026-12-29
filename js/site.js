@@ -20,6 +20,13 @@
     addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); addEventListener("load", set); set();
   }
 
+  /* Homepage: the bar turns solid once the big logo has scrolled away */
+  const mast = $(".mast");
+  if (mast) {
+    const stick = () => document.body.classList.toggle("stuck", scrollY >= mast.offsetHeight - 1);
+    addEventListener("scroll", stick, { passive: true }); addEventListener("resize", stick); addEventListener("load", stick); stick();
+  }
+
   /* Dates */
   const day = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -73,7 +80,7 @@
 
       panel.replaceChildren();
       if (picked) {
-        const add = el("button", { type: "button", className: "btn dark" }, "Add to my calendar"); add.onclick = () => ics(picked);
+        const add = el("button", { type: "button", className: "btn" }, "Add to my calendar"); add.onclick = () => ics(picked);
         panel.append(
           el("h3", {}, picked.venue),
           el("p", { className: "when" }, `${fmt(day(picked.date), { weekday: "long", month: "long", day: "numeric" })}, ${picked.city}`),
@@ -125,7 +132,7 @@
   const shop = $("#merch");
   if (shop) shop.append(...D.merch.map(m => {
     const size = m.sizes.length > 1 ? el("select", { id: `size-${m.file}` }, ...m.sizes.map(s => el("option", {}, s))) : null;
-    const go = el("a", { className: "btn dark", href: "contact.html" }, m.buy ? "Buy" : "Order", el("span", { className: "sr" }, ` ${m.name}`));
+    const go = el("a", { className: "btn", href: "contact.html" }, m.buy ? "Buy" : "Order", el("span", { className: "sr" }, ` ${m.name}`));
     const aim = () => go.href = m.buy || `contact.html?${new URLSearchParams({ item: m.file, size: size ? size.value : m.sizes[0] })}`;
     if (size) { size.value = m.sizes.includes("L") ? "L" : m.sizes[0]; size.onchange = aim; }
     aim(); addEventListener("pageshow", aim);

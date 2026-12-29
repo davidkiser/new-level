@@ -37,11 +37,11 @@ window.NEW_LEVEL = {
   // The order button opens the contact form with the item filled in. To sell through an
   // online store instead, add its address to the product: buy: "https://..."
   merch: [
-    { file: "tee",         name: "Logo T-shirt",       price: "$25", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black T-shirt with a large cream New Level logo" },
-    { file: "tour-tee",    name: "Tour T-shirt",       price: "$30", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Back of a black T-shirt with a red logo above a list of tour dates" },
-    { file: "long-sleeve", name: "Long-sleeve shirt",  price: "$35", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black long-sleeve shirt with a red New Level logo" },
-    { file: "hoodie",      name: "Hoodie",             price: "$55", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Gray hoodie seen from behind with a red New Level logo across the back" },
-    { file: "crewneck",    name: "Crewneck sweatshirt", price: "$45", sizes: ["S", "M", "L", "XL", "2XL"], alt: "White crewneck sweatshirt with a red New Level logo" },
-    { file: "cap",         name: "Trucker cap",        price: "$25", sizes: ["One size"],                 alt: "White trucker cap with a red New Level logo" }
+    { file: "tee",         name: "Logo T-shirt",       price: "$25", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black T-shirt with the New Level flaming skull artwork" },
+    { file: "tour-tee",    name: "Tour T-shirt",       price: "$30", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Back of a black T-shirt with the New Level logo above a list of tour dates" },
+    { file: "long-sleeve", name: "Long-sleeve shirt",  price: "$35", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Black long-sleeve shirt with the New Level logo" },
+    { file: "hoodie",      name: "Hoodie",             price: "$55", sizes: ["S", "M", "L", "XL", "2XL"], alt: "Gray hoodie seen from behind with the New Level logo across the back" },
+    { file: "crewneck",    name: "Crewneck sweatshirt", price: "$45", sizes: ["S", "M", "L", "XL", "2XL"], alt: "White crewneck sweatshirt with the New Level logo" },
+    { file: "cap",         name: "Trucker cap",        price: "$25", sizes: ["One size"],                 alt: "White trucker cap with the New Level logo" }
   ]
 };
