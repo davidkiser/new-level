@@ -37,7 +37,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#000 10px 13px)}
 
 /* Homepage header: big logo over the crowd photo, then the menu. The logo scrolls away and the menu stays */
-.home{--lw:min(80vw,540px,54svh);--mast:calc(var(--lw)*.3511 + 28px);top:calc(-1*var(--mast));margin-bottom:calc(-68px - var(--mast));background:none}
+body{--lw:min(80vw,540px,54svh);--mast:calc(var(--lw)*.3511 + 28px)}
+.home{top:calc(-1*var(--mast));margin-bottom:calc(-68px - var(--mast));background:none}
 .mast{height:var(--mast);padding-top:20px}
 .mast img{width:var(--lw);margin-inline:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.8))}
 body:not(.stuck) .home .bar{justify-content:center;text-shadow:0 1px 6px #000,0 0 2px #000}
@@ -48,8 +49,8 @@ body:not(.stuck) .home .meter{visibility:hidden}
 
 /* Hero */
 .hero{position:relative;min-height:max(540px,100svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;text-align:center}
-.hero img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.85) brightness(1.12)}
-.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.36) 28%,rgba(0,0,0,.05) 46%,rgba(0,0,0,.82) 74%,#000)}
+.hero img{position:absolute;z-index:-2;left:0;top:calc(var(--mast)*.5);width:100%;height:max(46.4vw,50svh);object-fit:cover;filter:saturate(.85) brightness(1.12);-webkit-mask:linear-gradient(transparent,#000 22%,#000 62%,transparent);mask:linear-gradient(transparent,#000 22%,#000 62%,transparent)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.3) 26%,transparent 42%,transparent 58%,rgba(0,0,0,.75) 78%)}
 .hero .copy{padding:40px var(--gut) clamp(28px,5vw,56px);width:100%}
 .hero .sub{font-size:clamp(21px,2.4vw,30px);font-weight:600;line-height:1.25;text-wrap:balance}
 .hero #next-show{margin-top:8px;text-wrap:balance}
@@ -140,7 +141,7 @@ footer p{max-width:62ch;color:var(--steel)}
  .contact{grid-template-columns:minmax(0,1fr)}
  #gallery{columns:2}
  .set .inner{grid-template-columns:minmax(0,1fr)}.set .inner>img{width:min(100%,420px);margin-inline:auto}
- .hero img{object-position:47% 0}
+ .hero img{top:calc(var(--mast)*.85);object-position:47% 0}
 }
 @media(max-width:560px){
  .top nav .opt{display:none}.brand img{height:32px}
