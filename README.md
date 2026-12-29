@@ -9,7 +9,8 @@ Demo website for New Level, a Pantera tribute band from Charlotte, NC. Plain HTM
 ## Before launch
 1. In `js/data.js`, replace the sample shows, photos and merch, set the real email address, and set `demo: false`.
 2. Replace the sample set list in `index.html`. The "sample", "stock" and "demo" notes disappear by themselves once `demo` is `false`.
-3. Delete the `noindex` line from each HTML page and update the `og:image` address.
-4. Add the domain under Settings > Pages on GitHub.
+3. Delete the `noindex` line from each HTML page.
+
+The site is served at https://newlevelnc.com by GitHub Pages. The `CNAME` file sets that address, so keep it. DNS is managed at Cloudflare; leave the records as "DNS only".
 
 Placeholder photos are from [Unsplash](https://unsplash.com/license). Fonts are Big Shoulders Display and Barlow (SIL Open Font License).
