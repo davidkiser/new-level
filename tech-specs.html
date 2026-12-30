@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech specs | New Level</title>
+<meta name="description" content="Stage plot and input list for New Level, a Pantera tribute band from Charlotte, North Carolina.">
+<!-- Demo only: delete the next line at launch so Google can find the site -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tech specs | New Level">
+<meta property="og:description" content="Stage plot and input list for New Level, a Pantera tribute band from Charlotte, North Carolina.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://newlevelnc.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="img/logo-sm.webp" alt="New Level" width="330" height="116"></a>
+    <nav aria-label="Main">
+      <a href="index.html#shows">Shows</a>
+      <a class="opt" href="index.html#setlist">Set list</a>
+      <a href="gallery.html">Photos</a>
+      <a href="merch.html">Merch</a>
+      <a class="spec" href="tech-specs.html" aria-current="page">Tech specs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="meter" aria-hidden="true"><i></i></div>
+</header>
+<main id="main">
+<section class="band">
+  <div class="inner">
+    <h1 class="title">Tech specs</h1>
+    <p class="lead">Stage plot and input list for venues and sound engineers. The numbers on the plot match the input numbers in the list.</p>
+    <div class="row"><a class="btn" href="files/new-level-tech-specs.pdf">Open the printable PDF</a><a class="btn line" href="#inputs">Go to the input list</a></div>
+    <h2 class="sub-h" id="plot">Stage plot</h2>
+    <p>The setup is 19 ft wide, with a drum riser 8 ft wide, 8 ft deep and 2 ft high. It needs 110 V power in five places. Select the plot to see it full size.</p>
+    <a class="plot" href="img/stage-plot.webp"><img src="img/stage-plot.webp" alt="Stage plot seen from the audience. Drums on a riser at center, bass amps on the left, guitar amps and racks on the right. Three vocal mics along the front, with a pedalboard at the left and right mics. 110 volt power is marked at the bass amps, both racks and both pedalboards." width="2400" height="1792"></a>
+  </div>
+</section>
+<section class="band inputs" id="inputs">
+  <div class="inner">
+    <h2 class="sub-h" id="inputs-h">Input list</h2>
+    <p class="swipe">Swipe the table sideways to see every column.</p>
+    <div class="scroll" role="region" aria-labelledby="inputs-h" tabindex="0">
+<table>
+<thead><tr><th scope="col">Input</th><th scope="col">Source</th><th scope="col">Sub snake</th><th scope="col">Main channel</th><th scope="col">Alt USB</th><th scope="col">Microphone</th><th scope="col">48V</th><th scope="col">Gain</th><th scope="col">IEM</th><th scope="col">Bus</th><th scope="col">Then to</th><th scope="col">Bus</th><th scope="col">Then to</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row" class="c-pu">DRUM | FX</th><td>1</td><td>1</td><td>3</td><td>DI</td><td></td><td>37.5</td><td class="c-pu">SUB</td><td>B8</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>2</td><th scope="row" class="c-mg">KICK | TRIG</th><td>2</td><td>2</td><td>4</td><td>DI</td><td></td><td>35.0</td><td>IEM OUT</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><th scope="row" class="c-pk">KICK | D6 L</th><td>3</td><td>3</td><td>5</td><td>D6</td><td></td><td>35.0</td><td class="c-rd">KICK COMBINE</td><td>B5</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>4</td><th scope="row" class="c-pk">KICK | D6 R</th><td>4</td><td>4</td><td>6</td><td>D6</td><td></td><td>35.0</td><td class="c-rd">KICK COMBINE</td><td>B5</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>5</td><th scope="row" class="c-rd">KICK | BL8 L</th><td>5</td><td>5</td><td>7</td><td>BL8</td><td>Yes</td><td>22.5</td><td class="c-rd">KICK COMBINE</td><td>B5</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>6</td><th scope="row" class="c-rd">KICK | BL8 R</th><td>6</td><td>6</td><td>8</td><td>BL8</td><td>Yes</td><td>22.5</td><td class="c-rd">KICK COMBINE</td><td>B5</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>7</td><th scope="row" class="c-og">SNARE | T</th><td>7</td><td>7</td><td>9</td><td></td><td></td><td>17.5</td><td class="c-og">SNARE | T</td><td>B6</td><td class="c-mg">SNARE | VERB</td><td>B15</td><td>IEM OUT</td></tr>
+<tr><td>8</td><th scope="row" class="c-og">SNARE | B</th><td>8</td><td>8</td><td>10</td><td></td><td>Yes</td><td>15.0</td><td>IEM OUT</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>9</td><th scope="row" class="c-am">TOM | 14</th><td>9</td><td>9</td><td>11</td><td>SE V BEAT</td><td></td><td>12.5</td><td class="c-am">TOM COMBINE</td><td>B7</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>10</td><th scope="row" class="c-am">TOM | 15</th><td>10</td><td>10</td><td>12</td><td>SE V BEAT</td><td></td><td>12.5</td><td class="c-am">TOM COMBINE</td><td>B7</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>11</td><th scope="row" class="c-am">TOM | 18</th><td>11</td><td>11</td><td>13</td><td>SE V KICK</td><td></td><td>25.0</td><td class="c-am">TOM COMBINE</td><td>B7</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>12</td><th scope="row" class="c-ye">OVERHEAD L</th><td>12</td><td>12</td><td>14</td><td>AKG C414</td><td>Yes</td><td>30.0</td><td>IEM OUT</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>13</td><th scope="row" class="c-ye">OVERHEAD R</th><td>13</td><td>13</td><td>15</td><td>AKG C414</td><td>Yes</td><td>22.5</td><td>IEM OUT</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>14</td><th scope="row" class="c-lm">SOUND SAMPLES</th><td>14</td><td>14</td><td>16</td><td>-</td><td></td><td>-10.0</td><td>IEM OUT</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>15</td><th scope="row" class="c-gr">GUITAR | SM58 L</th><td>15</td><td>15</td><td>17</td><td>SM58</td><td></td><td>32.5</td><td class="c-gr">GUITAR MONO</td><td>B9</td><td class="c-gr">GUITAR STEREO</td><td>B10</td><td>IEM OUT</td></tr>
+<tr><td>16</td><th scope="row" class="c-gr">GUITAR | SM58 R</th><td>16</td><td>16</td><td>18</td><td>SM58</td><td></td><td>32.5</td><td class="c-gr">GUITAR MONO</td><td>B9</td><td class="c-gr">GUITAR STEREO</td><td>B10</td><td>IEM OUT</td></tr>
+<tr><td>17</td><th scope="row" class="c-tq">GUITAR | QC L</th><td>17</td><td>17</td><td>19</td><td>DI</td><td></td><td>30.0</td><td class="c-tq">QUAD COMBINE</td><td>B12</td><td class="c-gr">GUITAR STEREO</td><td>B10</td><td>IEM OUT</td></tr>
+<tr><td>18</td><th scope="row" class="c-tq">GUITAR | QC R</th><td>18</td><td>18</td><td>20</td><td>DI</td><td></td><td>27.5</td><td class="c-tq">QUAD COMBINE</td><td>B12</td><td class="c-gr">GUITAR STEREO</td><td>B10</td><td>IEM OUT</td></tr>
+<tr><td>19</td><th scope="row" class="c-cy">BASS | DI</th><td>19</td><td>19</td><td>21</td><td>-</td><td></td><td>0.0</td><td class="c-cy">BASS COMBINE</td><td>B11</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>20</td><th scope="row" class="c-cy">BASS | AMP</th><td>20</td><td>20</td><td>22</td><td>DI</td><td></td><td>37.5</td><td class="c-cy">BASS COMBINE</td><td>B11</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>21</td><th scope="row" class="c-cy">BASS | DIRT</th><td>21</td><td>21</td><td>23</td><td>-</td><td></td><td>0.0</td><td class="c-cy">BASS COMBINE</td><td>B11</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>22</td><th scope="row" class="c-bl">VOCAL | M</th><td>22</td><td>22</td><td>24</td><td>SM58</td><td></td><td>30.0</td><td class="c-bl">MAIN VOX</td><td>B13</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>23</td><th scope="row" class="c-bl">VOCAL | SL</th><td>23</td><td>23</td><td>25</td><td>SM58</td><td>Yes</td><td>35.0</td><td class="c-bl">BACKGROUND VOX</td><td>B14</td><td>IEM OUT</td><td></td><td></td></tr>
+<tr><td>24</td><th scope="row" class="c-bl">VOCAL | SR</th><td>24</td><td>24</td><td>26</td><td>SM58</td><td>Yes</td><td>35.0</td><td class="c-bl">BACKGROUND VOX</td><td>B14</td><td>IEM OUT</td><td></td><td></td></tr>
+</tbody>
+</table>
+    </div>
+    <div class="row"><a class="btn" href="contact.html">Ask a tech question</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="inner">
+    <nav class="social" aria-label="Band links"><a href="https://www.facebook.com/NewLevelPanteraTribute/">Facebook</a><a href="https://www.instagram.com/new_level_nc_tribute/">Instagram</a><a href="tech-specs.html">Tech specs</a></nav>
+    <p>New Level, a Pantera tribute from Charlotte, North Carolina. Not affiliated with or endorsed by Pantera.</p>
+    <p class="demo-only">Demo site: the merch is made up.</p>
+  </div>
+</footer>
+</body>
+</html>

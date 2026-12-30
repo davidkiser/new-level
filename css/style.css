@@ -120,6 +120,31 @@ dialog button{min-width:48px;min-height:48px;border:0;background:none;font-weigh
 .pick label{margin:0;flex:1 1 90px;font-size:15px;position:relative}.pick select{margin-top:4px}.pick p{flex:1 1 90px;align-self:center}
 .pick .btn{flex:1 1 90px;justify-content:center;position:relative}
 
+/* Tech specs: source colors match the band's own input list */
+.sub-h{font-size:clamp(36px,5vw,60px);margin-bottom:14px}#plot{margin-top:clamp(44px,6vw,80px)}
+.plot{display:block;margin-top:24px;background:#fff}.plot img{width:100%}
+.inputs{background:var(--coal)}
+.scroll{overflow-x:auto;margin-top:20px;border:1px solid var(--line)}
+.scroll table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.25;white-space:nowrap;text-align:center}
+.scroll th,.scroll td{padding:8px 9px;border-bottom:1px solid var(--line);font-weight:400}
+.scroll thead th{white-space:normal;vertical-align:bottom;font-weight:600;background:#26211e}
+.scroll tr>:nth-child(2){position:sticky;left:0;font-weight:600;text-align:left}
+.scroll tbody tr>:first-child{font-weight:600}
+.scroll tbody tr:last-child>*{border-bottom:0}
+.swipe{display:none}
+.scroll .c-pu{background:#90f;color:#fff}
+.scroll .c-mg{background:#c0f;color:#000}
+.scroll .c-pk{background:#ff3ebf;color:#000}
+.scroll .c-rd{background:#f00;color:#000}
+.scroll .c-og{background:#f90;color:#000}
+.scroll .c-am{background:#ffd966;color:#000}
+.scroll .c-ye{background:#ff0;color:#000}
+.scroll .c-lm{background:#a4f600;color:#000}
+.scroll .c-gr{background:#0f0;color:#000}
+.scroll .c-tq{background:#0fc;color:#000}
+.scroll .c-cy{background:#0ff;color:#000}
+.scroll .c-bl{background:#00f;color:#fff}
+
 /* Contact */
 .call{background:#1a1614}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -146,7 +171,7 @@ footer p{max-width:62ch;color:var(--steel)}
 }
 @media(min-width:861px),(orientation:landscape){
  /* Words stand level with the feet of the N and L, and grow with the logo */
- body:not(.stuck) .home nav{position:absolute;left:53.2%;top:calc(var(--lh)*.28);transform:translate(-50%,calc(-100% + 9px + .06em));gap:4.1vw;font-size:clamp(16px,2.5vw,60px);line-height:1;white-space:nowrap}
+ body:not(.stuck) .home nav{position:absolute;left:53.2%;top:calc(var(--lh)*.28);transform:translate(-50%,calc(-100% + 9px + .06em));gap:2.6vw;font-size:clamp(16px,2.5vw,60px);line-height:1;white-space:nowrap}
  body:not(.stuck) .home nav a{padding:9px 0}
  body:not(.stuck) .home nav::before{content:"";position:absolute;z-index:-1;inset:0 -1.6em;background:rgba(0,0,0,.82);filter:blur(.45em)}
 }
@@ -158,8 +183,11 @@ footer p{max-width:62ch;color:var(--steel)}
  .hero .copy{padding-top:calc(var(--mast) + 34px + 42vw)}
  .hero::after{display:none}
 }
+@media(max-width:1100px){.swipe{display:block}}
+@media(max-width:640px){.top nav .opt{display:none}}
 @media(max-width:560px){
- .top nav .opt{display:none}.brand img{height:32px}
+ /* No room beside the small logo; the footer has the link too */
+ .top:not(.home) .spec,.stuck .spec{display:none}.brand img{height:32px}
  .top .bar{gap:8px}.top nav{gap:clamp(7px,3.2vw,16px)}.top nav a{font-size:clamp(14px,4vw,16px)}
  #merch{grid-template-columns:1fr 1fr}
  #calendar td button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#calendar th,#calendar td{padding-left:6px}
