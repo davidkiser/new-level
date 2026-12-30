@@ -36,11 +36,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .meter i{position:absolute;inset:0;background:linear-gradient(90deg,var(--bone) 0 62%,var(--fire) 62% 80%,#e8541c 80%);clip-path:inset(0 94% 0 0)}
 .meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#000 10px 13px)}
 
-/* Homepage header: big logo over the crowd photo, then the menu. The logo scrolls away and the menu stays */
-body{--lw:min(80vw,540px,54svh);--mast:calc(var(--lw)*.3511 + 28px)}
+/* Homepage header: the logo runs the full width of the page, slightly stretched, and the menu
+   sits in the gap between its long N and L. The logo scrolls away and the menu stays */
+body{--lw:96vw;--lh:calc(var(--lw)*.26);--mast:calc(var(--lh)*.72 + 16px)}
 .home{top:calc(-1*var(--mast));margin-bottom:calc(-68px - var(--mast));background:none}
-.mast{height:var(--mast);padding-top:20px}
-.mast img{width:var(--lw);margin-inline:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.8))}
+.mast{height:var(--mast);padding-top:16px}
+.mast img{width:var(--lw);height:var(--lh);max-width:none;margin-inline:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.8))}
+.home .bar{position:relative}
 body:not(.stuck) .home .bar{justify-content:center;text-shadow:0 1px 6px #000,0 0 2px #000}
 body:not(.stuck) .home .brand{display:none}
 body:not(.stuck) .home .meter{visibility:hidden}
@@ -49,8 +51,8 @@ body:not(.stuck) .home .meter{visibility:hidden}
 
 /* Hero */
 .hero{position:relative;min-height:max(540px,100svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;text-align:center}
-.hero img{position:absolute;z-index:-2;left:0;top:calc(var(--mast)*.12);width:100%;height:auto;filter:saturate(.72) brightness(1.08);-webkit-mask:linear-gradient(transparent,#000 14%,#000 74%,transparent);mask:linear-gradient(transparent,#000 14%,#000 74%,transparent)}
-.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 14%,transparent 82%,rgba(0,0,0,.65)),linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.45) 18%,transparent 36%,transparent 58%,rgba(0,0,0,.75) 80%)}
+.hero img{position:absolute;z-index:-2;left:0;top:calc(var(--lh)*.5);width:100%;height:auto;filter:saturate(.85) brightness(1.12);-webkit-mask:linear-gradient(transparent,#000 22%,#000 64%,transparent);mask:linear-gradient(transparent,#000 22%,#000 64%,transparent)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 58%,rgba(0,0,0,.75) 80%)}
 .hero .copy{padding:40px var(--gut) clamp(28px,5vw,56px);width:100%}
 .hero .sub{font-size:clamp(21px,2.4vw,30px);font-weight:600;line-height:1.25;text-wrap:balance}
 .hero #next-show{margin-top:8px;text-wrap:balance}
@@ -142,12 +144,17 @@ footer p{max-width:62ch;color:var(--steel)}
  #gallery{columns:2}
  .set .inner{grid-template-columns:minmax(0,1fr)}.set .inner>img{width:min(100%,420px);margin-inline:auto}
 }
-/* Upright phones and tablets: the whole crowd side to side, with the text right under it */
+@media(min-width:861px),(orientation:landscape){
+ body:not(.stuck) .home nav{background:rgba(0,0,0,.78);padding:0 26px;font-size:19px}
+ body:not(.stuck) .home nav a{padding:9px 0}
+}
+/* Upright phones and tablets: logo in its natural shape, menu under it, then the whole crowd side to side */
 @media(max-width:860px) and (orientation:portrait){
+ body{--lh:calc(var(--lw)*.3511);--mast:calc(var(--lh) + 24px)}
  .hero{min-height:0}
- .hero img{top:calc(var(--mast)*.62);height:68vw;object-fit:cover;object-position:47% 0}
- .hero .copy{padding-top:calc(var(--mast)*.62 + 66vw)}
- .hero::after{background:linear-gradient(rgba(0,0,0,.5),transparent 40%)}
+ .hero img{top:calc(var(--mast) + 34px)}
+ .hero .copy{padding-top:calc(var(--mast) + 34px + 42vw)}
+ .hero::after{display:none}
 }
 @media(max-width:560px){
  .top nav .opt{display:none}.brand img{height:32px}
