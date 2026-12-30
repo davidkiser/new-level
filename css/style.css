@@ -49,8 +49,8 @@ body:not(.stuck) .home .meter{visibility:hidden}
 
 /* Hero */
 .hero{position:relative;min-height:max(540px,100svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;text-align:center}
-.hero img{position:absolute;z-index:-2;left:0;top:calc(var(--mast)*.5);width:100%;height:max(46.4vw,50svh);object-fit:cover;filter:saturate(.85) brightness(1.12);-webkit-mask:linear-gradient(transparent,#000 22%,#000 62%,transparent);mask:linear-gradient(transparent,#000 22%,#000 62%,transparent)}
-.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.3) 26%,transparent 42%,transparent 58%,rgba(0,0,0,.75) 78%)}
+.hero img{position:absolute;z-index:-2;left:0;top:calc(var(--mast)*.12);width:100%;height:auto;filter:saturate(.72) brightness(1.08);-webkit-mask:linear-gradient(transparent,#000 14%,#000 74%,transparent);mask:linear-gradient(transparent,#000 14%,#000 74%,transparent)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 14%,transparent 82%,rgba(0,0,0,.65)),linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.45) 18%,transparent 36%,transparent 58%,rgba(0,0,0,.75) 80%)}
 .hero .copy{padding:40px var(--gut) clamp(28px,5vw,56px);width:100%}
 .hero .sub{font-size:clamp(21px,2.4vw,30px);font-weight:600;line-height:1.25;text-wrap:balance}
 .hero #next-show{margin-top:8px;text-wrap:balance}
@@ -141,7 +141,13 @@ footer p{max-width:62ch;color:var(--steel)}
  .contact{grid-template-columns:minmax(0,1fr)}
  #gallery{columns:2}
  .set .inner{grid-template-columns:minmax(0,1fr)}.set .inner>img{width:min(100%,420px);margin-inline:auto}
- .hero img{top:calc(var(--mast)*.85);object-position:47% 0}
+}
+/* Upright phones and tablets: the whole crowd side to side, with the text right under it */
+@media(max-width:860px) and (orientation:portrait){
+ .hero{min-height:0}
+ .hero img{top:calc(var(--mast)*.62);height:68vw;object-fit:cover;object-position:47% 0}
+ .hero .copy{padding-top:calc(var(--mast)*.62 + 66vw)}
+ .hero::after{background:linear-gradient(rgba(0,0,0,.5),transparent 40%)}
 }
 @media(max-width:560px){
  .top nav .opt{display:none}.brand img{height:32px}

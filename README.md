@@ -13,4 +13,4 @@ Demo website for New Level, a Pantera tribute band from Charlotte, NC. Plain HTM
 
 The site is served at https://newlevelnc.com by GitHub Pages. The `CNAME` file sets that address, so keep it. DNS is managed at Cloudflare; leave the records as "DNS only".
 
-The logo, artwork and crowd photo (`logo.webp`, `logo-sm.webp`, `artwork.jpg`, `crowd.jpg` in `img/`) were supplied for the site. Placeholder photos are from [Unsplash](https://unsplash.com/license). Fonts are Big Shoulders Display and Barlow (SIL Open Font License).
+The logo, artwork and crowd photo (`logo.webp`, `logo-sm.webp`, `artwork.jpg`, `crowd-hangar.jpg`, and `crowd.jpg` as a spare, in `img/`) were supplied for the site. Placeholder photos are from [Unsplash](https://unsplash.com/license). Fonts are Big Shoulders Display and Barlow (SIL Open Font License).
