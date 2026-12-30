@@ -90,7 +90,7 @@ body:not(.stuck) .home .meter{visibility:hidden}
 .albums li{padding:4px 0}
 
 /* Gallery */
-.strip{display:grid;grid-template-columns:2fr 1fr 2fr;gap:6px;height:clamp(230px,38vw,540px)}
+.strip{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:6px;height:clamp(230px,38vw,540px)}
 .strip img{width:100%;height:100%;object-fit:cover}
 .tease{background:var(--black)}.tease .inner{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
 #gallery{columns:3;column-gap:8px;margin-top:40px}

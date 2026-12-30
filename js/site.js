@@ -117,7 +117,7 @@
     };
     gal.append(...D.photos.map((p, i) => {
       const b = el("button", { type: "button", "aria-label": `Enlarge: ${p.alt}` },
-        el("img", { src: `img/${p.file}-sm.jpg`, alt: "", width: p.w, height: p.h }));
+        el("img", { loading: "lazy", src: `img/${p.file}-sm.jpg`, alt: "", width: p.w, height: p.h }));
       b.onclick = () => { show(i); box.showModal(); };
       return b;
     }));
