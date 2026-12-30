@@ -7,19 +7,9 @@ window.NEW_LEVEL = {
   demo: true,
   email: "booking@newlevel.example",
 
-  // One entry per show. date is YYYY-MM-DD, times are 24-hour.
-  // Past shows drop off the list by themselves. tickets is optional: a full https:// link.
-  shows: [
-    { date: "2027-01-16", doors: "19:00", start: "20:00", venue: "Voltage Hall",         city: "Charlotte, NC",   price: "$15", ages: "18+",      note: "First show of the year. Two full sets." },
-    { date: "2027-01-29", doors: "19:30", start: "21:00", venue: "The Rusty Anvil",      city: "Gastonia, NC",    price: "$10", ages: "21+",      note: "Late start, loud finish." },
-    { date: "2027-02-13", doors: "18:30", start: "20:00", venue: "Sawmill Stage",        city: "Rock Hill, SC",   price: "$12", ages: "All ages", note: "All-ages night. Bring the kids and their earplugs." },
-    { date: "2027-02-26", doors: "19:00", start: "20:30", venue: "Ironyard Taproom",     city: "Concord, NC",     price: "Free", ages: "21+",     note: "No cover." },
-    { date: "2027-03-12", doors: "19:00", start: "20:00", venue: "Black Mill Ballroom",  city: "Asheville, NC",   price: "$18", ages: "18+",      note: "Night one of a two-night weekend." },
-    { date: "2027-03-13", doors: "19:00", start: "20:00", venue: "Foundry 9",            city: "Greensboro, NC",  price: "$15", ages: "18+",      note: "Night two of a two-night weekend." },
-    { date: "2027-04-10", doors: "15:00", start: "17:30", venue: "Queen City Riff Fest", city: "Charlotte, NC",   price: "$25", ages: "All ages", note: "Outdoor festival set." },
-    { date: "2027-04-24", doors: "19:30", start: "21:00", venue: "The Breaker Room",     city: "Columbia, SC",    price: "$12", ages: "21+",      note: "" },
-    { date: "2027-05-08", doors: "19:00", start: "20:00", venue: "Voltage Hall",         city: "Charlotte, NC",   price: "$15", ages: "18+",      note: "Back home. Vulgar Display of Power, front to back." }
-  ],
+  // Shows come from the band's Google Calendar, "New Level Shows". js/shows.js is filled in
+  // from it every hour, so add or change shows on the calendar, not here.
+  shows: [],
 
   // For each photo, put two files in /img: name.jpg (1600px wide) and name-sm.jpg (800px wide).
   photos: [

@@ -2,12 +2,13 @@
 
 Demo website for New Level, a Pantera tribute band from Charlotte, NC. Plain HTML, CSS and JavaScript with no build step.
 
-- **Shows, photos, merch and email address:** edit `js/data.js`.
+- **Shows:** add them to the band's "New Level Shows" Google Calendar. Title is the venue, location is the address, start time is when the music starts. Optional description lines: `Doors: 7 PM`, `Price: $15`, `Ages: 18+`, `Tickets: https://...`. Add each date as its own event, because a repeating event only shows once. GitHub copies the calendar to the site about once an hour (`tools/sync-shows.py`). To do it right away, run "Update shows from Google Calendar" under the Actions tab.
+- **Photos, merch and email address:** edit `js/data.js`.
 - **Set list and wording:** edit `index.html`.
 - **Preview locally:** `python3 -m http.server` then open http://localhost:8000
 
 ## Before launch
-1. In `js/data.js`, replace the sample shows, photos and merch, set the real email address, and set `demo: false`.
+1. In `js/data.js`, replace the sample merch, set the real email address, and set `demo: false`.
 2. Replace the sample set list in `index.html`. The "sample", "stock" and "demo" notes disappear by themselves once `demo` is `false`.
 3. Delete the `noindex` line from each HTML page.
 

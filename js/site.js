@@ -32,12 +32,14 @@
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fmt = (d, o) => d.toLocaleDateString("en-US", o);
   const clock = t => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+  const join = (...parts) => parts.filter(Boolean).join(", ");
+  const cap = t => t && t[0].toUpperCase() + t.slice(1) + ".";
   const today = iso(new Date());
   const shows = D.shows.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
   const next = $("#next-show");
   if (next) next.textContent = shows.length
-    ? `Next show: ${fmt(day(shows[0].date), { weekday: "long", month: "long", day: "numeric" })} at ${shows[0].venue}, ${shows[0].city}`
+    ? `Next show: ${fmt(day(shows[0].date), { weekday: "long", month: "long", day: "numeric" })} at ${join(shows[0].venue, shows[0].city)}`
     : "New dates coming soon.";
 
   /* Calendar */
@@ -49,11 +51,12 @@
 
     const ics = s => {
       const esc = t => t.replace(/([\\;,])/g, "\\$1"), at = t => s.date.replace(/-/g, "") + "T" + t.replace(":", "") + "00";
-      const [h, m] = s.start.split(":").map(Number), end = String(Math.min(23, h + 2)).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      const [h, m] = (s.start || "0:0").split(":").map(Number), end = h + 2 > 23 ? "23:59" : String(h + 2).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      const times = s.start ? [`DTSTART:${at(s.start)}`, `DTEND:${at(end)}`] : [`DTSTART;VALUE=DATE:${s.date.replace(/-/g, "")}`];
       const text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//New Level//Shows//EN", "BEGIN:VEVENT",
         `UID:${s.date}@new-level-shows`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
-        `DTSTART:${at(s.start)}`, `DTEND:${at(end)}`, `SUMMARY:${esc((D.demo ? "(Demo) " : "") + "New Level at " + s.venue)}`,
-        `LOCATION:${esc(s.venue + ", " + s.city)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+        ...times, `SUMMARY:${esc("New Level at " + s.venue)}`,
+        `LOCATION:${esc(join(s.venue, s.address || s.city))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
       const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/calendar" })), download: `new-level-${s.date}.ics` });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
@@ -83,8 +86,9 @@
         const add = el("button", { type: "button", className: "btn" }, "Add to my calendar"); add.onclick = () => ics(picked);
         panel.append(
           el("h3", {}, picked.venue),
-          el("p", { className: "when" }, `${fmt(day(picked.date), { weekday: "long", month: "long", day: "numeric" })}, ${picked.city}`),
-          el("p", {}, `Doors ${clock(picked.doors)}, music ${clock(picked.start)}. ${picked.price === "Free" ? "Free entry" : picked.price}, ${picked.ages.toLowerCase()}.${picked.note ? " " + picked.note : ""}`),
+          el("p", { className: "when" }, `${fmt(day(picked.date), { weekday: "long", month: "long", day: "numeric" })}${picked.city ? ", " + picked.city : ""}`),
+          el("p", {}, [cap(join(picked.doors && `doors ${clock(picked.doors)}`, picked.start && `music ${clock(picked.start)}`)),
+            cap(join(picked.price === "Free" ? "free entry" : picked.price, (picked.ages || "").toLowerCase())), picked.note].filter(Boolean).join(" ")),
           el("div", { className: "row" }, add, picked.tickets ? el("a", { className: "btn", href: picked.tickets }, "Get tickets") : ""));
       } else panel.append(el("h3", {}, "No shows booked"), el("p", {}, "New dates are on the way. Want one of them to be yours?"),
         el("div", { className: "row" }, el("a", { className: "btn", href: "contact.html" }, "Book the band")));
@@ -92,8 +96,8 @@
       list.replaceChildren(...shows.map(s => {
         const d = day(s.date), b = el("button", { type: "button", "aria-pressed": String(s === picked) },
           el("span", { className: "date" }, el("b", {}, String(d.getDate())), el("span", {}, fmt(d, { month: "short" }))),
-          el("span", { className: "where" }, el("strong", {}, s.venue), el("span", {}, `${fmt(d, { weekday: "long" })}, ${s.city}`)),
-          el("span", { className: "price" }, s.price));
+          el("span", { className: "where" }, el("strong", {}, s.venue), el("span", {}, join(fmt(d, { weekday: "long" }), s.city))),
+          el("span", { className: "price" }, s.price || ""));
         b.onclick = () => { pick(s); $("#show-list button[aria-pressed=true]").focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest" }); };
         return el("li", {}, b);
       }));
