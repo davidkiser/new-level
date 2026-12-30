@@ -145,8 +145,10 @@ footer p{max-width:62ch;color:var(--steel)}
  .set .inner{grid-template-columns:minmax(0,1fr)}.set .inner>img{width:min(100%,420px);margin-inline:auto}
 }
 @media(min-width:861px),(orientation:landscape){
- body:not(.stuck) .home nav{background:rgba(0,0,0,.78);padding:0 26px;font-size:19px}
+ /* Words stand level with the feet of the N and L, and grow with the logo */
+ body:not(.stuck) .home nav{position:absolute;left:53.2%;top:calc(var(--lh)*.28);transform:translate(-50%,calc(-100% + 9px + .06em));gap:4.1vw;font-size:clamp(16px,2.5vw,60px);line-height:1;white-space:nowrap}
  body:not(.stuck) .home nav a{padding:9px 0}
+ body:not(.stuck) .home nav::before{content:"";position:absolute;z-index:-1;inset:0 -1.6em;background:rgba(0,0,0,.82);filter:blur(.45em)}
 }
 /* Upright phones and tablets: logo in its natural shape, menu under it, then the whole crowd side to side */
 @media(max-width:860px) and (orientation:portrait){
