@@ -9,7 +9,7 @@ Demo website for New Level, a Pantera tribute band from Charlotte, NC. Plain HTM
 - **Preview locally:** `python3 -m http.server` then open http://localhost:8000
 
 ## Before launch
-1. In `js/data.js`, replace the sample merch, set the real email address, and set `demo: false`.
+1. In `js/data.js`, replace the sample merch and set `demo: false`.
 2. The "sample", "stock" and "demo" notes disappear by themselves once `demo` is `false`.
 3. Delete the `noindex` line from each HTML page.
 

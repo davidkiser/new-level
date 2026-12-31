@@ -2,10 +2,12 @@
    Save it, push it, and the site updates itself. */
 window.NEW_LEVEL = {
 
-  // Set demo to false and put in the band's real email address.
-  // The contact form then opens the visitor's email app with the message filled in.
+  // Mail to this address is forwarded to the band's Gmail by Cloudflare Email Routing.
+  // The contact form opens the visitor's email app with a message to it filled in.
+  email: "bookings@newlevelnc.com",
+
+  // While demo is true, the merch is marked as samples and merch orders aren't sent.
   demo: true,
-  email: "booking@newlevel.example",
 
   // Shows come from the band's Google Calendar, "New Level Shows". js/shows.js is filled in
   // from it every hour, so add or change shows on the calendar, not here.

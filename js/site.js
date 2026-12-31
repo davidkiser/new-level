@@ -161,9 +161,9 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       const f = new Map([...new FormData(form)].map(([k, v]) => [k, v.trim()])), out = $("#form-status");
-      if (D.demo) out.textContent = `Looks good, ${f.get("name")}. This is a demo, so nothing was sent. On the live site this goes to the band.`;
+      if (D.demo && f.get("topic") === "Merch order") out.textContent = "Merch isn't on sale yet, so this order wasn't sent.";
       else {
-        out.textContent = "Your email app should open with the message ready to send.";
+        out.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${D.email}.`;
         location.href = `mailto:${D.email}?subject=${encodeURIComponent(`${f.get("topic")}: ${f.get("name")}`)}&body=${encodeURIComponent(`${f.get("message")}\n\n${f.get("name")}\n${f.get("email")}`)}`;
       }
     });
